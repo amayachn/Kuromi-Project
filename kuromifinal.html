@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuromi Team</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap');
+        
+        :root {
+            --primary: #8a2be2;
+            --secondary: #1a1a1a;
+            --accent: #ff00ff;
+            --text: #f0f0f0;
+            --glow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--secondary);
+            color: var(--text);
+            font-family: 'Exo 2', sans-serif;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.1) 0%, transparent 20%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 79px, rgba(138, 43, 226, 0.03) 81px, transparent 83px),
+                linear-gradient(rgba(138, 43, 226, 0.03) 79px, transparent 81px);
+            background-size: 100px 100px;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        header {
+            background-color: rgba(26, 26, 26, 0.9);
+            padding: 1.5rem 0;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text);
+            text-shadow: var(--glow);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .logo::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 8px var(--primary);
+        }
+        
+        nav a:hover::before {
+            width: 100%;
+        }
+        
+        main {
+            padding: 3rem 0;
+        }
+        
+        section {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background-color: rgba(26, 26, 26, 0.7);
+            border-radius: 10px;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.2);
+        }
+        
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .member {
+            background: linear-gradient(145deg, rgba(40, 40, 40, 0.8), rgba(26, 26, 26, 0.8));
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .member::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(138, 43, 226, 0.1) 100%);
+            z-index: -1;
+        }
+        
+        .member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .member-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .member-image::after {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent, var(--primary), transparent);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .member:hover .member-image {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.8);
+        }
+        
+        .member:hover .member-image::after {
+            opacity: 1;
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        .member h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        
+        .member-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .member-description {
+            font-size: 0.95rem;
+            color: #ccc;
+        }
+        
+        .mission-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .mission-content p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        footer {
+            background-color: rgba(26, 26, 26, 0.9);
+            padding: 2rem 0;
+            border-top: 2px solid var(--primary);
+            text-align: center;
+            box-shadow: 0 -5px 15px rgba(138, 43, 226, 0.2);
+        }
+        
+        .contact-info {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-info a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent);
+        }
+        
+        .credits {
+            font-size: 1rem;
+            color: #aaa;
+        }
+        
+        .tech-elements {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .tech-element {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--primary), transparent);
+            opacity: 0.3;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .team-members {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tech background elements -->
+    <div class="tech-elements">
+        <div class="tech-element" style="top: 10%; left: 5%;"></div>
+        <div class="tech-element" style="top: 30%; right: 10%;"></div>
+        <div class="tech-element" style="top: 60%; left: 15%;"></div>
+        <div class="tech-element" style="top: 80%; right: 20%;"></div>
+    </div>
+    
+    <header>
+        <div class="container">
+            <h1 class="logo">KUROMI</h1>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#mission">Mission</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section id="about">
+            <h2>About Kuromi</h2>
+            <div class="mission-content">
+                <p>Kuromi is a student group passionate about tech and design. We explore HTML and CSS to create simple but meaningful webpages. Our projects reflect teamwork, creativity, and local identity.</p>
+            </div>
+        </section>
+        
+        <section id="team">
+            <h2>Our Team</h2>
+            <div class="team-members">
+                <!-- CINDY FRANCAS - LEFT SIDE -->
+                <div class="member">
+                    <div class="member-image">
+                        <img src="https://i.ibb.co/Xk5m9xpF/cindy.jpg" alt="Cindy Francas">
+                    </div>
+                    <h3>Cindy Francas</h3>
+                    <div class="member-role">👑 Team Leader</div>
+                    <p class="member-description">Guiding the team with vision, coordination, and leadership excellence.</p>
+                </div>
+                
+                <!-- JAMAYA ALTHEA REYES - MIDDLE -->
+                <div class="member">
+                    <div class="member-image">
+                        <img src="https://i.ibb.co/Rkqvvz5X/jamaya.jpg" alt="Jamaya Althea A. Reyes">
+                    </div>
+                    <h3>Jamaya Althea A. Reyes</h3>
+                    <div class="member-role">🎨 Designer</div>
+                    <p class="member-description">Bringing visual creativity and aesthetic excellence to every project.</p>
+                </div>
+                
+                <!-- MARY JANE PERAL - RIGHT SIDE -->
+                <div class="member">
+                    <div class="member-image">
+                        <img src="https://i.ibb.co/mF5Z5pWB/maryjane.jpg" alt="Mary Jane Peral">
+                    </div>
+                    <h3>Mary Jane Peral</h3>
+                    <div class="member-role">✨ Helper</div>
+                    <p class="member-description">Supporting the team with dedication, assistance, and collaborative spirit.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="mission">
+            <h2>Our Mission</h2>
+            <div class="mission-content">
+                <p>To build clear, visually appealing, and inspiring web content through coding and collaboration.</p>
+            </div>
+        </section>
+    </main>
+    
+    <footer id="contact">
+        <div class="container">
+            <div class="contact-info">
+                🎀 Contact Us 🎀<br>
+                📧 <a href="mailto:korumi.carsu.edu.ph">korumi.carsu.edu.ph</a>
+            </div>
+            <div class="credits">
+                © 2025 Made by Kuromi 🖤<br>
+                Crafted with 💜 and code 🎀
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
